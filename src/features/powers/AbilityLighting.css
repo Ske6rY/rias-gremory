@@ -1,0 +1,116 @@
+/* ========================================
+   DYNAMIC ABILITY LIGHTING
+======================================== */
+
+.ability-lighting {
+    position: absolute;
+
+    inset: 0;
+
+    overflow: hidden;
+
+    pointer-events: none;
+
+    z-index: -1;
+}
+
+/* Camadas individuais */
+
+.ability-light-layer {
+    position: absolute;
+
+    inset: 0;
+
+    opacity: 0;
+
+    transition: opacity 1.2s ease;
+}
+
+.ability-light-layer.active {
+    opacity: 1;
+}
+
+/* ========================================
+   ILUMINAÇÃO PRINCIPAL
+======================================== */
+
+.ability-light-main {
+    position: absolute;
+
+    inset: 0;
+
+    background: radial-gradient(
+        ellipse at 30% 45%,
+        rgba(var(--light-rgb), 0.18),
+        rgba(var(--light-rgb), 0.06) 35%,
+        transparent 70%
+    );
+}
+
+/* ========================================
+   ILUMINAÇÃO SECUNDÁRIA
+======================================== */
+
+.ability-light-secondary {
+    position: absolute;
+
+    top: 10%;
+    right: -15%;
+
+    width: 65%;
+    height: 70%;
+
+    background: radial-gradient(ellipse at center, rgba(var(--light-rgb), 0.12), transparent 70%);
+
+    filter: blur(60px);
+}
+
+/* ========================================
+   REFLEXO INFERIOR
+======================================== */
+
+.ability-light-floor {
+    position: absolute;
+
+    bottom: -15%;
+    left: 5%;
+
+    width: 90%;
+    height: 40%;
+
+    background: radial-gradient(ellipse at center, rgba(var(--light-rgb), 0.15), transparent 70%);
+
+    filter: blur(40px);
+}
+
+/* ========================================
+   RESPONSIVIDADE
+======================================== */
+
+@media (max-width: 768px) {
+    .ability-light-main {
+        background: radial-gradient(
+            ellipse at 50% 35%,
+            rgba(var(--light-rgb), 0.15),
+            transparent 70%
+        );
+    }
+
+    .ability-light-secondary {
+        display: none;
+    }
+
+    .ability-light-floor {
+        filter: blur(20px);
+    }
+}
+
+/* ========================================
+   ACESSIBILIDADE
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    .ability-light-layer {
+        transition: none;
+    }
+}

@@ -1,0 +1,111 @@
+import issei from '../../assets/images/peerage/issei.webp';
+import asia from '../../assets/images/peerage/asia.webp';
+import koneko from '../../assets/images/peerage/koneko.webp';
+import kiba from '../../assets/images/peerage/kiba.webp';
+import akeno from '../../assets/images/peerage/akeno.webp';
+import rias from '../../assets/images/rias-hero.webp';
+
+export const peerage = [
+    {
+        id: 'rias',
+        name: 'Rias Gremory',
+        title: 'A Princesa Carmesim',
+        japaneseName: 'リアス・グレモリー',
+        role: 'Rei',
+        symbol: '♚',
+        race: 'Demônio de sangue puro',
+        ability: 'Poder da Destruição',
+        color: '#ff244c',
+        rgb: '255, 36, 76',
+        image: rias,
+        description:
+            'Herdeira da prestigiada Casa Gremory. Uma figura demoníaca poderosa que valoriza a lealdade, a compaixão e os laços que compartilha com seus companheiros.',
+        quote: 'O verdadeiro poder está em proteger aqueles que amamos.',
+        traits: ['Liderança', 'Compaixão', 'Nobreza'],
+    },
+    {
+        id: 'akeno',
+        name: 'Akeno Himejima',
+        title: 'A Sacerdotisa do Trovão',
+        japaneseName: '姫島 朱乃',
+        role: 'Rainha',
+        symbol: '♛',
+        race: 'Demônio reencarnado',
+        ability: 'Magia de relâmpagos',
+        color: '#b47cff',
+        rgb: '180, 124, 255',
+        image: akeno,
+        description:
+            'A elegante e formidável Rainha de Rias. Por trás de seu sorriso gracioso, esconde-se um extraordinário domínio dos relâmpagos e da magia demoníaca.',
+        quote: 'Até a mais serena tempestade pode abalar os céus.',
+        traits: ['Elegância', 'Lealdade', 'Confiança'],
+    },
+    {
+        id: 'kiba',
+        name: 'Yuuto Kiba',
+        title: 'O Espadachim Nobre',
+        japaneseName: '木場 祐斗',
+        role: 'Cavalo',
+        symbol: '♞',
+        race: 'Demônio reencarnado',
+        ability: 'Sword Birth',
+        color: '#d4ae68',
+        rgb: '212, 174, 104',
+        image: kiba,
+        description:
+            'Um habilidoso espadachim cuja velocidade e domínio de lâminas demoníacas fazem dele um protetor confiável do grupo Gremory.',
+        quote: 'Uma espada encontra seu propósito naquilo que protege.',
+        traits: ['Honra', 'Disciplina', 'Determinação'],
+    },
+    {
+        id: 'koneko',
+        name: 'Koneko Toujou',
+        title: 'A Guardiã Silenciosa',
+        japaneseName: '塔城 小猫',
+        role: 'Torre',
+        symbol: '♜',
+        race: 'Demônio reencarnado · Nekoshou',
+        ability: 'Força sobre-humana',
+        color: '#d9d9df',
+        rgb: '217, 217, 223',
+        image: koneko,
+        description:
+            'Quieta e reservada, Koneko possui imensa força e resistência. Sua presença serena oculta o poder de sua herança Nekoshou.',
+        quote: 'A força não precisa anunciar sua presença.',
+        traits: ['Resiliência', 'Calma', 'Coragem'],
+    },
+    {
+        id: 'asia',
+        name: 'Asia Argento',
+        title: 'A Curandeira Gentil',
+        japaneseName: 'アーシア・アルジェント',
+        role: 'Bispo',
+        symbol: '♝',
+        race: 'Demônio reencarnado',
+        ability: 'Twilight Healing',
+        color: '#80b99a',
+        rgb: '128, 185, 154',
+        image: asia,
+        description:
+            'Uma alma compassiva, dotada do Sacred Gear Twilight Healing. Sua bondade e suas habilidades de cura trazem esperança aos companheiros.',
+        quote: 'Até os corações feridos merecem uma segunda chance.',
+        traits: ['Bondade', 'Empatia', 'Esperança'],
+    },
+    {
+        id: 'issei',
+        name: 'Issei Hyoudou',
+        title: 'O Imperador do Dragão Vermelho',
+        japaneseName: '兵藤 一誠',
+        role: 'Peão',
+        symbol: '♟',
+        race: 'Demônio reencarnado',
+        ability: 'Boosted Gear',
+        color: '#ff783e',
+        rgb: '255, 120, 62',
+        image: issei,
+        description:
+            'Portador do lendário Boosted Gear, que contém o poder do Imperador Dragão Vermelho. Sua determinação o leva a superar desafios aparentemente impossíveis.',
+        quote: 'Cada limite é uma razão para ficar mais forte.',
+        traits: ['Determinação', 'Lealdade', 'Perseverança'],
+    },
+];

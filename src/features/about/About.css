@@ -1,0 +1,521 @@
+/* ========================================
+   01. THE HEIRESS — SECTION
+======================================== */
+
+.about {
+    position: relative;
+
+    min-height: 100svh;
+
+    display: flex;
+    align-items: center;
+
+    padding: 140px 10%;
+
+    background: #080609;
+
+    isolation: isolate;
+    overflow: hidden;
+}
+
+/* Iluminação ambiente */
+
+.about-glow {
+    position: absolute;
+
+    inset: 0;
+
+    background: radial-gradient(ellipse at 25% 50%, rgba(166, 9, 40, 0.12), transparent 60%);
+
+    pointer-events: none;
+
+    z-index: -1;
+}
+
+/* Número decorativo */
+
+.about-background-number {
+    position: absolute;
+
+    top: 50%;
+    left: -3%;
+
+    transform: translateY(-50%);
+
+    font-family: var(--font-title);
+    font-size: clamp(15rem, 40vw, 45rem);
+
+    line-height: 1;
+
+    color: rgba(255, 255, 255, 0.018);
+
+    pointer-events: none;
+    user-select: none;
+
+    z-index: -1;
+}
+
+/* ========================================
+   02. LAYOUT PRINCIPAL
+======================================== */
+
+.about-container {
+    position: relative;
+
+    width: 100%;
+    max-width: 1500px;
+
+    margin: 0 auto;
+
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 0.85fr)
+        minmax(0, 1fr);
+
+    align-items: center;
+
+    gap: clamp(50px, 8vw, 140px);
+}
+
+/* ========================================
+   03. THE ROYAL PORTRAIT
+======================================== */
+
+.about-visual {
+    position: relative;
+
+    width: 100%;
+    max-width: 520px;
+
+    margin: 0 auto;
+
+    perspective: 1200px;
+
+    isolation: isolate;
+}
+
+/* Aura carmesim */
+
+.about-visual::before {
+    content: '';
+
+    position: absolute;
+
+    inset: -30px;
+
+    background: radial-gradient(ellipse at center, rgba(166, 9, 40, 0.2), transparent 70%);
+
+    filter: blur(35px);
+
+    pointer-events: none;
+
+    z-index: -1;
+}
+
+/* Moldura do retrato */
+
+.about-frame {
+    position: relative;
+
+    display: block;
+
+    width: 100%;
+
+    aspect-ratio: 3 / 4;
+
+    background: #10080d;
+
+    overflow: hidden;
+
+    transform-origin: center center;
+
+    box-shadow:
+        0 20px 70px rgba(0, 0, 0, 0.6),
+        0 0 50px rgba(166, 9, 40, 0.12);
+}
+
+/* Ilustração */
+
+.about-portrait {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+
+    filter: brightness(0.92) contrast(1.05);
+
+    transition: filter 0.8s ease;
+
+    user-select: none;
+
+    -webkit-user-drag: none;
+}
+
+/* Sombra cinematográfica */
+
+.about-portrait-overlay {
+    position: absolute;
+
+    inset: 0;
+
+    background: linear-gradient(to top, rgba(8, 6, 9, 0.2), transparent 35%);
+
+    pointer-events: none;
+}
+
+/* ========================================
+   04. GOLDEN REFLECTION
+======================================== */
+
+.about-portrait-shine {
+    position: absolute;
+
+    inset: 0;
+
+    background: linear-gradient(
+        115deg,
+        transparent 30%,
+        rgba(255, 215, 160, 0.08) 48%,
+        transparent 65%
+    );
+
+    transform: translateX(-100%);
+
+    transition: transform 1.5s ease;
+
+    pointer-events: none;
+}
+
+/* ========================================
+   05. IDENTIFICAÇÃO DA PINTURA
+======================================== */
+
+.about-portrait-caption {
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    gap: 10px;
+
+    margin-top: 25px;
+
+    text-align: center;
+}
+
+.about-portrait-caption span {
+    font-family: var(--font-title);
+
+    font-size: 0.8rem;
+
+    letter-spacing: 4px;
+
+    color: #c5a477;
+}
+
+.about-portrait-caption small {
+    font-size: 0.6rem;
+
+    text-transform: uppercase;
+
+    letter-spacing: 3px;
+
+    color: var(--text-secondary);
+}
+
+/* Texto vertical */
+
+.about-vertical-text {
+    position: absolute;
+
+    top: 50%;
+    left: -38px;
+
+    writing-mode: vertical-rl;
+
+    transform: translateY(-50%) rotate(180deg);
+
+    font-size: 0.6rem;
+
+    text-transform: uppercase;
+
+    letter-spacing: 5px;
+
+    color: var(--text-secondary);
+
+    pointer-events: none;
+}
+
+/* ========================================
+   06. CONTEÚDO NARRATIVO
+======================================== */
+
+.about-content {
+    position: relative;
+}
+
+.about-eyebrow {
+    display: block;
+
+    margin-bottom: 25px;
+
+    font-family: var(--font-title);
+    font-size: 0.75rem;
+
+    text-transform: uppercase;
+
+    letter-spacing: 5px;
+
+    color: #e43b59;
+}
+
+/* Título */
+
+.about-title {
+    font-family: var(--font-title);
+
+    font-size: clamp(2.8rem, 5vw, 6rem);
+
+    font-weight: 500;
+
+    line-height: 1.05;
+
+    color: var(--text);
+}
+
+.about-title span {
+    display: block;
+
+    color: var(--accent);
+}
+
+/* Linha decorativa */
+
+.about-line {
+    width: 80px;
+    height: 1px;
+
+    margin: 35px 0;
+
+    background: var(--primary);
+
+    transform-origin: left center;
+}
+
+/* Descrição */
+
+.about-description {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 18px;
+}
+
+.about-description p {
+    font-size: 0.95rem;
+
+    font-weight: 400;
+
+    line-height: 1.9;
+
+    color: #b5a4a9;
+}
+
+/* Frase de destaque */
+
+.about-quote {
+    margin: 35px 0;
+
+    padding-left: 20px;
+
+    border-left: 2px solid var(--primary);
+
+    font-family: var(--font-title);
+
+    font-size: clamp(0.9rem, 1.2vw, 1.2rem);
+
+    line-height: 1.8;
+
+    color: var(--text);
+}
+
+/* ========================================
+   07. INFORMAÇÕES DA PERSONAGEM
+======================================== */
+
+.about-details {
+    display: grid;
+
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 20px;
+
+    padding-top: 30px;
+
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.about-detail {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 10px;
+
+    min-width: 0;
+}
+
+.about-detail strong {
+    font-family: var(--font-title);
+
+    font-size: clamp(0.8rem, 1.1vw, 1rem);
+
+    font-weight: 500;
+
+    color: var(--text);
+
+    overflow-wrap: anywhere;
+}
+
+.about-detail span {
+    font-size: 0.6rem;
+
+    text-transform: uppercase;
+
+    letter-spacing: 2px;
+
+    color: var(--text-secondary);
+}
+
+/* ========================================
+   08. INTERATIVIDADE
+======================================== */
+
+@media (hover: hover) and (pointer: fine) {
+    .about-frame {
+        will-change: transform;
+    }
+
+    .about-frame:hover .about-portrait {
+        filter: brightness(1.03) contrast(1.05);
+    }
+
+    .about-frame:hover .about-portrait-shine {
+        transform: translateX(100%);
+    }
+}
+
+/* ========================================
+   09. RESPONSIVIDADE — TABLETS
+======================================== */
+
+@media (max-width: 1024px) {
+    .about {
+        padding: 100px 8%;
+    }
+
+    .about-container {
+        gap: 50px;
+    }
+
+    .about-details {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* ========================================
+   10. RESPONSIVIDADE — MOBILE
+======================================== */
+
+@media (max-width: 768px) {
+    .about {
+        padding: 100px 30px;
+    }
+
+    .about-container {
+        grid-template-columns: 1fr;
+
+        gap: 65px;
+    }
+
+    .about-visual {
+        width: 90%;
+        max-width: 380px;
+    }
+
+    .about-vertical-text {
+        display: none;
+    }
+
+    .about-title {
+        font-size: clamp(2.5rem, 10vw, 4rem);
+    }
+
+    .about-eyebrow {
+        letter-spacing: 3px;
+    }
+
+    .about-description p {
+        font-size: 0.85rem;
+    }
+
+    .about-details {
+        gap: 25px;
+    }
+
+    .about-background-number {
+        top: 25%;
+
+        font-size: clamp(12rem, 65vw, 25rem);
+    }
+}
+
+/* Smartphones menores */
+
+@media (max-width: 400px) {
+    .about {
+        padding: 80px 20px;
+    }
+
+    .about-container {
+        gap: 45px;
+    }
+
+    .about-visual {
+        width: 100%;
+    }
+
+    .about-portrait-caption span {
+        font-size: 0.7rem;
+
+        letter-spacing: 3px;
+    }
+
+    .about-quote {
+        font-size: 0.85rem;
+    }
+}
+
+/* ========================================
+   11. ACESSIBILIDADE
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    .about-frame {
+        will-change: auto;
+    }
+
+    .about-portrait,
+    .about-portrait-shine {
+        transition: none;
+    }
+
+    .about-portrait-shine {
+        display: none;
+    }
+}

@@ -1,0 +1,270 @@
+/* ========================================
+   ABILITY SELECTOR
+======================================== */
+
+.ability-selector {
+    display: grid;
+
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    gap: 15px;
+
+    width: 100%;
+}
+
+/* ========================================
+   ABILITY OPTION
+======================================== */
+
+.ability-option {
+    position: relative;
+
+    min-height: 150px;
+    min-width: 0;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 18px;
+
+    padding: 25px 15px;
+
+    background: rgba(255, 255, 255, 0.015);
+
+    border: 1px solid rgba(255, 255, 255, 0.08);
+
+    color: var(--text-secondary);
+
+    cursor: pointer;
+
+    overflow: hidden;
+
+    transition:
+        background 0.4s ease,
+        border-color 0.4s ease,
+        box-shadow 0.4s ease,
+        color 0.4s ease,
+        transform 0.4s ease;
+}
+
+/* Iluminação interna */
+
+.ability-option::before {
+    content: '';
+
+    position: absolute;
+
+    inset: 0;
+
+    background: radial-gradient(ellipse at center, rgba(var(--ability-rgb), 0.15), transparent 75%);
+
+    opacity: 0;
+
+    pointer-events: none;
+
+    transition: opacity 0.5s ease;
+}
+
+/* Número */
+
+.ability-number {
+    position: absolute;
+
+    top: 12px;
+    left: 15px;
+
+    font-family: var(--font-title);
+
+    font-size: 0.65rem;
+
+    letter-spacing: 2px;
+
+    opacity: 0.6;
+}
+
+/* Ícone */
+
+.ability-icon {
+    position: relative;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    transition:
+        transform 0.5s ease,
+        filter 0.5s ease,
+        color 0.5s ease;
+}
+
+/* Nome */
+
+.ability-name {
+    position: relative;
+
+    font-family: var(--font-title);
+
+    font-size: 0.7rem;
+
+    letter-spacing: 2px;
+
+    text-align: center;
+    text-transform: uppercase;
+
+    line-height: 1.5;
+}
+
+/* ========================================
+   INDICADOR LUMINOSO
+======================================== */
+
+.ability-indicator {
+    position: absolute;
+
+    bottom: 0;
+    left: 15%;
+
+    width: 70%;
+    height: 2px;
+
+    background: var(--ability-color);
+
+    box-shadow: 0 0 15px var(--ability-color);
+
+    transform: scaleX(0);
+
+    opacity: 0;
+
+    transition:
+        transform 0.5s ease,
+        opacity 0.5s ease;
+}
+
+/* ========================================
+   ESTADO SELECIONADO
+======================================== */
+
+.ability-option.active {
+    color: var(--ability-color);
+
+    border-color: rgba(var(--ability-rgb), 0.65);
+
+    background: rgba(var(--ability-rgb), 0.06);
+
+    box-shadow: 0 0 30px rgba(var(--ability-rgb), 0.08);
+}
+
+.ability-option.active::before {
+    opacity: 1;
+}
+
+.ability-option.active .ability-icon {
+    transform: scale(1.15);
+
+    filter: drop-shadow(0 0 12px var(--ability-color));
+}
+
+.ability-option.active .ability-indicator {
+    transform: scaleX(1);
+
+    opacity: 1;
+}
+
+.ability-option.active .ability-name {
+    color: var(--text);
+}
+
+/* ========================================
+   HOVER
+======================================== */
+
+@media (hover: hover) and (pointer: fine) {
+    .ability-option:hover {
+        transform: translateY(-5px);
+
+        border-color: rgba(var(--ability-rgb), 0.4);
+
+        color: var(--ability-color);
+    }
+
+    .ability-option:hover::before {
+        opacity: 0.7;
+    }
+
+    .ability-option:hover .ability-icon {
+        transform: scale(1.15);
+    }
+}
+
+/* Navegação por teclado */
+
+.ability-option:focus-visible {
+    outline: 2px solid var(--ability-color);
+
+    outline-offset: 4px;
+}
+
+/* ========================================
+   RESPONSIVIDADE
+======================================== */
+
+@media (max-width: 768px) {
+    .ability-selector {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+        gap: 12px;
+    }
+
+    .ability-option {
+        min-height: 120px;
+
+        gap: 14px;
+    }
+
+    .ability-name {
+        font-size: 0.65rem;
+
+        letter-spacing: 1px;
+    }
+}
+
+/* ========================================
+   ACESSIBILIDADE
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    .ability-option,
+    .ability-option::before,
+    .ability-icon,
+    .ability-indicator {
+        transition: none;
+    }
+
+    .ability-option:hover,
+    .ability-option.active .ability-icon,
+    .ability-option:hover .ability-icon {
+        transform: none;
+    }
+}
+/* ========================================
+   ESTADO DE TRANSIÇÃO
+======================================== */
+
+.ability-option:disabled {
+    cursor: wait;
+}
+
+.ability-option:disabled:not(.active) {
+    opacity: 0.5;
+
+    transform: none;
+}
+
+.ability-option:disabled:hover {
+    transform: none;
+}

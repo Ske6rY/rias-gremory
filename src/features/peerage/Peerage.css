@@ -1,0 +1,357 @@
+/* ========================================
+   GREMORY PEERAGE
+======================================== */
+
+.peerage {
+    position: relative;
+
+    min-height: 100svh;
+
+    padding: 140px 8% 100px;
+
+    background: #0b070b;
+
+    isolation: isolate;
+
+    overflow: hidden;
+}
+
+/* ========================================
+   AMBIENTE
+======================================== */
+
+.peerage-glow {
+    position: absolute;
+
+    inset: 0;
+
+    background:
+        radial-gradient(ellipse at 50% 15%, rgba(166, 9, 40, 0.16), transparent 60%),
+        radial-gradient(ellipse at 50% 90%, rgba(212, 174, 104, 0.04), transparent 60%);
+
+    pointer-events: none;
+
+    z-index: -1;
+}
+
+/* Tabuleiro decorativo */
+
+.peerage-chessboard {
+    position: absolute;
+
+    bottom: -250px;
+    left: -25%;
+
+    width: 150%;
+    height: 700px;
+
+    background-image: conic-gradient(
+        rgba(212, 174, 104, 0.035) 25%,
+        transparent 0 50%,
+        rgba(212, 174, 104, 0.035) 0 75%,
+        transparent 0
+    );
+
+    background-size: 120px 120px;
+
+    transform: perspective(650px) rotateX(55deg);
+
+    mask-image: linear-gradient(transparent, black);
+
+    pointer-events: none;
+
+    z-index: -1;
+}
+
+.peerage-background-number {
+    position: absolute;
+
+    top: 15%;
+    right: -5%;
+
+    font-family: var(--font-title);
+
+    font-size: clamp(15rem, 40vw, 45rem);
+
+    color: rgba(255, 255, 255, 0.015);
+
+    pointer-events: none;
+
+    z-index: -1;
+}
+
+.peerage-container {
+    position: relative;
+
+    width: 100%;
+    max-width: 1600px;
+
+    margin: 0 auto;
+}
+
+/* ========================================
+   BRASÃO
+======================================== */
+
+.peerage-crest {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 30px;
+
+    margin-bottom: 50px;
+}
+
+.peerage-crest-line {
+    width: clamp(40px, 15vw, 200px);
+
+    height: 1px;
+
+    background: linear-gradient(90deg, transparent, #d4ae68);
+}
+
+.peerage-crest-line:last-child {
+    transform: rotate(180deg);
+}
+
+.peerage-crest-symbol {
+    position: relative;
+
+    display: grid;
+
+    place-items: center;
+
+    width: 90px;
+    height: 90px;
+
+    border: 1px solid rgba(212, 174, 104, 0.4);
+
+    transform: rotate(45deg);
+}
+
+.peerage-crest-symbol::before {
+    content: '';
+
+    position: absolute;
+
+    inset: 8px;
+
+    border: 1px solid rgba(212, 174, 104, 0.2);
+}
+
+.peerage-crest-symbol span {
+    font-size: 3rem;
+
+    color: #d4ae68;
+
+    transform: rotate(-45deg);
+
+    filter: drop-shadow(0 0 15px rgba(212, 174, 104, 0.35));
+}
+
+/* ========================================
+   CABEÇALHO
+======================================== */
+
+.peerage-header {
+    text-align: center;
+}
+
+.peerage-eyebrow {
+    display: block;
+
+    margin-bottom: 25px;
+
+    font-family: var(--font-title);
+
+    font-size: 0.75rem;
+
+    letter-spacing: 5px;
+
+    text-transform: uppercase;
+
+    color: #d4ae68;
+}
+
+.peerage-title {
+    font-family: var(--font-title);
+
+    font-size: clamp(2.5rem, 5.5vw, 6rem);
+
+    font-weight: 500;
+
+    line-height: 1.15;
+
+    color: var(--text);
+}
+
+.peerage-title span {
+    display: block;
+
+    color: #e43b59;
+}
+
+.peerage-description {
+    max-width: 650px;
+
+    margin: 30px auto 0;
+
+    font-size: 0.95rem;
+
+    line-height: 1.9;
+
+    color: var(--text-secondary);
+}
+
+.peerage-divider {
+    width: 100%;
+    height: 1px;
+
+    margin: 65px 0 40px;
+
+    background: linear-gradient(90deg, transparent, rgba(212, 174, 104, 0.5), transparent);
+}
+
+/* ========================================
+   MEMBROS
+======================================== */
+
+.peerage-members-header {
+    display: flex;
+
+    justify-content: space-between;
+
+    margin-bottom: 25px;
+}
+
+.peerage-members-header span {
+    font-family: var(--font-title);
+
+    font-size: 0.7rem;
+
+    letter-spacing: 3px;
+
+    text-transform: uppercase;
+
+    color: #d4ae68;
+}
+
+.peerage-members {
+    display: grid;
+
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 20px;
+}
+
+/* ========================================
+   RODAPÉ
+======================================== */
+
+.peerage-footer {
+    display: flex;
+
+    justify-content: center;
+
+    flex-wrap: wrap;
+
+    gap: 40px;
+
+    margin-top: 70px;
+
+    padding-top: 30px;
+
+    border-top: 1px solid rgba(212, 174, 104, 0.15);
+}
+
+.peerage-footer span {
+    font-family: var(--font-title);
+
+    font-size: 0.65rem;
+
+    letter-spacing: 4px;
+
+    text-transform: uppercase;
+
+    color: #d4ae68;
+}
+
+/* ========================================
+   RESPONSIVIDADE
+======================================== */
+
+@media (max-width: 1024px) {
+    .peerage {
+        padding: 100px 6%;
+    }
+
+    .peerage-members {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .peerage {
+        padding: 100px 24px;
+    }
+
+    .peerage-title {
+        font-size: clamp(2rem, 8vw, 3.5rem);
+    }
+
+    .peerage-eyebrow {
+        font-size: 0.65rem;
+
+        letter-spacing: 3px;
+    }
+
+    .peerage-members {
+        gap: 12px;
+    }
+
+    .peerage-footer {
+        gap: 20px;
+    }
+}
+
+@media (max-width: 360px) {
+    .peerage-members {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Coleção de cartas final */
+.peerage-members {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 12px;
+}
+.peerage-description {
+    color: #c2aeb7;
+}
+.peerage-title {
+    font-size: clamp(2.5rem, 5vw, 5.4rem);
+}
+@media (max-width: 1250px) {
+    .peerage-members {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+    }
+}
+@media (max-width: 600px) {
+    .peerage-members {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+    .peerage-title {
+        font-size: clamp(2rem, 8vw, 3.5rem);
+    }
+    .peerage-members-header {
+        gap: 12px;
+    }
+    .peerage-members-header span {
+        font-size: 0.58rem;
+        letter-spacing: 1px;
+    }
+}

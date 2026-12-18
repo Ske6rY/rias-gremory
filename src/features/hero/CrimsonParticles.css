@@ -1,0 +1,86 @@
+.hero-particles {
+    position: absolute;
+
+    inset: -30px;
+
+    overflow: hidden;
+    pointer-events: none;
+
+    z-index: 1;
+}
+
+.crimson-particle {
+    position: absolute;
+
+    bottom: -20px;
+    left: var(--position);
+
+    width: var(--size);
+    height: var(--size);
+
+    border-radius: 50%;
+
+    background: #ff244c;
+
+    box-shadow:
+        0 0 6px #ff244c,
+        0 0 12px rgba(255, 36, 76, 0.5);
+
+    filter: blur(var(--blur));
+
+    opacity: 0;
+
+    animation: crimsonFloat var(--duration) linear infinite;
+
+    animation-delay: var(--delay);
+
+    will-change: transform, opacity;
+}
+
+/* Movimento das partículas */
+
+@keyframes crimsonFloat {
+    0% {
+        transform: translate3d(0, 0, 0) scale(0.5);
+
+        opacity: 0;
+    }
+
+    15% {
+        opacity: var(--opacity);
+    }
+
+    50% {
+        transform: translate3d(calc(var(--drift) * 0.5), -60svh, 0) scale(1.2);
+    }
+
+    80% {
+        opacity: var(--opacity);
+    }
+
+    100% {
+        transform: translate3d(var(--drift), -130svh, 0) scale(0.3);
+
+        opacity: 0;
+    }
+}
+
+/* Otimização para dispositivos móveis */
+
+@media (max-width: 768px) {
+    .crimson-particle:nth-child(n + 21) {
+        display: none;
+    }
+
+    .crimson-particle {
+        box-shadow: 0 0 6px #ff244c;
+    }
+}
+
+/* Acessibilidade */
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-particles {
+        display: none;
+    }
+}

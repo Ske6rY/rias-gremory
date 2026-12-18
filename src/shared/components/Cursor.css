@@ -1,0 +1,64 @@
+.cursor {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    pointer-events: none;
+}
+
+.cursor-dot,
+.cursor-ring {
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    border-radius: 50%;
+    pointer-events: none;
+
+    opacity: 0;
+    will-change: transform;
+}
+
+/* Núcleo de energia */
+
+.cursor-dot {
+    width: 7px;
+    height: 7px;
+
+    background: var(--accent);
+
+    box-shadow:
+        0 0 10px var(--accent),
+        0 0 20px var(--primary);
+}
+
+/* Anel externo */
+
+.cursor-ring {
+    width: 36px;
+    height: 36px;
+
+    border: 1px solid rgba(255, 36, 76, 0.6);
+
+    box-shadow:
+        0 0 15px rgba(255, 36, 76, 0.15),
+        inset 0 0 10px rgba(255, 36, 76, 0.05);
+}
+
+/* Esconde o cursor original somente
+   quando o personalizado estiver ativo */
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    html.custom-cursor-active,
+    html.custom-cursor-active * {
+        cursor: none !important;
+    }
+}
+
+/* Mantém o comportamento nativo
+   em dispositivos incompatíveis */
+
+@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+    .cursor {
+        display: none;
+    }
+}

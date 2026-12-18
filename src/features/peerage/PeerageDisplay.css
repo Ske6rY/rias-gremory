@@ -1,0 +1,140 @@
+.peerage-profile-wrap {
+    margin-top: 38px;
+}
+.peerage-profile {
+    display: grid;
+    grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr);
+    gap: clamp(25px, 5vw, 80px);
+    align-items: center;
+    min-height: 400px;
+    padding: clamp(22px, 3vw, 50px);
+    border: 1px solid rgba(var(--member-rgb), 0.25);
+    background:
+        radial-gradient(ellipse at 20% 50%, rgba(var(--member-rgb), 0.13), transparent 65%), #0e0a0f;
+    overflow: hidden;
+}
+.peerage-profile-art {
+    height: 370px;
+    position: relative;
+    display: grid;
+    place-items: center;
+    isolation: isolate;
+}
+.peerage-profile-halo {
+    position: absolute;
+    width: min(100%, 320px);
+    aspect-ratio: 1;
+    border: 1px solid rgba(var(--member-rgb), 0.35);
+    border-radius: 50%;
+    box-shadow:
+        0 0 0 16px rgba(var(--member-rgb), 0.045),
+        0 0 55px rgba(var(--member-rgb), 0.13);
+    z-index: -1;
+}
+.peerage-profile-art img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+    filter: drop-shadow(0 0 18px rgba(var(--member-rgb), 0.2));
+}
+/* Os retratos do grupo têm um enquadramento vertical de busto.
+   A imagem principal da Rias continua inteira, sem recorte. */
+.peerage-profile:not([data-member='rias']) .peerage-profile-art img {
+    width: min(100%, 245px);
+    left: 50%;
+    transform: translateX(-50%);
+    object-fit: cover;
+    object-position: center top;
+    border: 1px solid rgba(var(--member-rgb), 0.3);
+}
+.peerage-profile-art > .chess-piece {
+    font-size: clamp(7rem, 22vw, 15rem);
+    color: var(--member-color);
+    text-shadow: 0 0 30px rgba(var(--member-rgb), 0.3);
+}
+.peerage-profile-content {
+    min-width: 0;
+}
+.peerage-profile-role {
+    color: var(--member-color);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 18px;
+}
+.peerage-profile-role .chess-piece {
+    font-size: 1.5rem;
+}
+.peerage-profile-jp {
+    color: #ad939d;
+    font-size: 0.8rem;
+    letter-spacing: 3px;
+    margin-bottom: 8px;
+}
+.peerage-profile h3 {
+    font: 500 clamp(2rem, 4vw, 3.7rem)/1.12 var(--font-title);
+    color: var(--text);
+}
+.peerage-profile-title {
+    font-family: var(--font-title);
+    color: var(--member-color);
+    font-size: 1.05rem;
+    margin: 12px 0 25px;
+}
+.peerage-profile-description {
+    font-size: 0.94rem;
+    color: #c5b3bb;
+    line-height: 1.85;
+    max-width: 550px;
+}
+.peerage-profile-details {
+    margin: 25px 0 20px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(var(--member-rgb), 0.22);
+}
+.peerage-profile-details dt {
+    font-size: 0.65rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #a9959e;
+    margin-bottom: 8px;
+}
+.peerage-profile-details dd {
+    font-family: var(--font-title);
+    color: var(--text);
+    font-size: 1.12rem;
+}
+.peerage-traits {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+.peerage-traits span {
+    font-size: 0.72rem;
+    padding: 8px 12px;
+    color: var(--member-color);
+    border: 1px solid rgba(var(--member-rgb), 0.25);
+    background: rgba(var(--member-rgb), 0.05);
+}
+@media (max-width: 768px) {
+    .peerage-profile {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+    .peerage-profile-art {
+        height: min(340px, 78vw);
+    }
+    .peerage-profile-description {
+        font-size: 0.86rem;
+    }
+    .peerage-profile-role {
+        font-size: 0.65rem;
+        letter-spacing: 1px;
+    }
+}

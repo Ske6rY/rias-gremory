@@ -1,0 +1,388 @@
+/* ========================================
+   01. DEMONIC ARSENAL
+======================================== */
+
+.powers {
+    position: relative;
+
+    min-height: 100svh;
+
+    padding: 140px 8% 100px;
+
+    background: #080609;
+
+    isolation: isolate;
+    overflow: hidden;
+}
+
+/* ========================================
+   02. ILUMINAÇÃO AMBIENTE
+======================================== */
+
+.powers-glow {
+    position: absolute;
+
+    inset: 0;
+
+    background: radial-gradient(
+        ellipse at 30% 50%,
+        rgba(var(--arsenal-rgb), 0.12),
+        transparent 65%
+    );
+
+    pointer-events: none;
+
+    z-index: -1;
+}
+
+/* Grade decorativa */
+
+.powers-grid {
+    position: absolute;
+
+    inset: 0;
+
+    background-image:
+        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+
+    background-size: 80px 80px;
+
+    mask-image: radial-gradient(ellipse at center, black, transparent 80%);
+
+    pointer-events: none;
+
+    z-index: -1;
+}
+
+/* Número decorativo */
+
+.powers-background-number {
+    position: absolute;
+
+    top: 45%;
+    right: -5%;
+
+    transform: translateY(-50%);
+
+    font-family: var(--font-title);
+
+    font-size: clamp(15rem, 40vw, 45rem);
+
+    line-height: 1;
+
+    color: rgba(255, 255, 255, 0.015);
+
+    pointer-events: none;
+    user-select: none;
+
+    z-index: -1;
+}
+
+/* ========================================
+   03. CONTAINER PRINCIPAL
+======================================== */
+
+.powers-container {
+    position: relative;
+
+    width: 100%;
+    max-width: 1600px;
+
+    margin: 0 auto;
+}
+
+/* ========================================
+   04. CABEÇALHO
+======================================== */
+
+.powers-header {
+    display: flex;
+
+    align-items: flex-end;
+    justify-content: space-between;
+
+    gap: 50px;
+}
+
+.powers-heading {
+    min-width: 0;
+}
+
+.powers-eyebrow {
+    display: block;
+
+    margin-bottom: 25px;
+
+    font-family: var(--font-title);
+
+    font-size: 0.75rem;
+
+    text-transform: uppercase;
+
+    letter-spacing: 5px;
+
+    color: var(--arsenal-color);
+
+    transition: color 0.6s ease;
+}
+
+/* Título */
+
+.powers-title {
+    font-family: var(--font-title);
+
+    font-size: clamp(3rem, 6vw, 7rem);
+
+    font-weight: 500;
+
+    line-height: 1.05;
+
+    color: var(--text);
+}
+
+.powers-title span {
+    display: block;
+
+    color: var(--arsenal-color);
+
+    transition: color 0.6s ease;
+}
+
+/* Introdução */
+
+.powers-introduction {
+    max-width: 350px;
+
+    padding-bottom: 10px;
+
+    font-size: 0.9rem;
+
+    line-height: 1.9;
+
+    color: #b5a4a9;
+}
+
+/* ========================================
+   05. DIVISOR
+======================================== */
+
+.powers-divider {
+    width: 100%;
+    height: 1px;
+
+    margin: 45px 0;
+
+    background: linear-gradient(
+        to right,
+        var(--arsenal-color),
+        rgba(255, 255, 255, 0.08) 45%,
+        transparent
+    );
+
+    transform-origin: left center;
+}
+
+/* ========================================
+   06. EXIBIÇÃO DA HABILIDADE
+======================================== */
+
+.powers-display {
+    position: relative;
+
+    width: 100%;
+
+    margin: 40px 0 60px;
+}
+
+/* ========================================
+   07. NAVEGAÇÃO
+======================================== */
+
+.powers-navigation {
+    position: relative;
+
+    width: 100%;
+}
+
+.powers-navigation-header {
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    margin-bottom: 20px;
+}
+
+.powers-navigation-header span {
+    font-family: var(--font-title);
+
+    font-size: 0.7rem;
+
+    text-transform: uppercase;
+
+    letter-spacing: 3px;
+
+    color: var(--text-secondary);
+}
+
+.powers-navigation-header span:last-child {
+    color: var(--arsenal-color);
+
+    transition: color 0.6s ease;
+}
+
+/* ========================================
+   08. RODAPÉ
+======================================== */
+
+.powers-footer {
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    flex-wrap: wrap;
+
+    gap: 20px;
+
+    margin-top: 60px;
+    padding-top: 25px;
+
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.powers-footer span {
+    font-family: var(--font-title);
+
+    font-size: 0.65rem;
+
+    text-transform: uppercase;
+
+    letter-spacing: 3px;
+
+    color: var(--text-secondary);
+}
+
+/* ========================================
+   09. TABLETS
+======================================== */
+
+@media (max-width: 1024px) {
+    .powers {
+        padding: 100px 6%;
+    }
+
+    .powers-header {
+        gap: 30px;
+    }
+
+    .powers-introduction {
+        max-width: 280px;
+
+        font-size: 0.85rem;
+    }
+
+    .powers-title {
+        font-size: clamp(3rem, 6vw, 5rem);
+    }
+}
+
+/* ========================================
+   10. MOBILE
+======================================== */
+
+@media (max-width: 768px) {
+    .powers {
+        padding: 100px 24px;
+    }
+
+    .powers-header {
+        flex-direction: column;
+
+        align-items: flex-start;
+
+        gap: 25px;
+    }
+
+    .powers-title {
+        font-size: clamp(2.5rem, 10vw, 4rem);
+    }
+
+    .powers-eyebrow {
+        font-size: 0.65rem;
+
+        letter-spacing: 3px;
+    }
+
+    .powers-introduction {
+        max-width: 100%;
+
+        font-size: 0.85rem;
+    }
+
+    .powers-divider {
+        margin: 30px 0;
+    }
+
+    .powers-display {
+        margin: 20px 0 45px;
+    }
+
+    .powers-navigation-header span {
+        font-size: 0.6rem;
+
+        letter-spacing: 2px;
+    }
+
+    .powers-footer {
+        justify-content: center;
+
+        text-align: center;
+
+        margin-top: 40px;
+    }
+
+    .powers-footer span {
+        font-size: 0.55rem;
+
+        letter-spacing: 2px;
+    }
+}
+
+/* ========================================
+   11. ACESSIBILIDADE
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    .powers-eyebrow,
+    .powers-title span,
+    .powers-navigation-header span {
+        transition: none;
+    }
+}
+
+/* ========================================
+   PERFORMANCE OPTIMIZATION
+======================================== */
+
+/* Pausa dos efeitos fora da área visível */
+
+.powers.is-paused .ability-particle,
+.powers.is-paused .ability-symbol,
+.powers.is-paused .ability-symbol *,
+.powers.is-paused .ability-character-idle,
+.powers.is-paused .ability-character-aura {
+    animation-play-state: paused;
+}
+.powers-title {
+    font-size: clamp(2.6rem, 5.5vw, 6rem);
+}
+.powers-heading {
+    flex: 1;
+}
+@media (max-width: 768px) {
+    .powers-title {
+        font-size: clamp(2.25rem, 9vw, 4rem);
+    }
+}

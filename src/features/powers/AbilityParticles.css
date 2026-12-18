@@ -1,0 +1,106 @@
+.ability-particles {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 4;
+}
+.ability-particle {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    width: var(--size);
+    height: var(--size);
+    border-radius: 50%;
+    background: var(--particle-color);
+    box-shadow: 0 0 8px var(--particle-color);
+    opacity: 0;
+    animation-duration: var(--duration);
+    animation-delay: var(--delay);
+    animation-iteration-count: infinite;
+    animation-timing-function: linear;
+}
+.particles-destruction .ability-particle {
+    animation-name: destructionParticle;
+}
+@keyframes destructionParticle {
+    0% {
+        opacity: 0;
+        transform: translate(0, 80px) scale(0.5);
+    }
+    25%,
+    75% {
+        opacity: var(--opacity);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(var(--drift), -220px) scale(0.2);
+    }
+}
+.particles-magic .ability-particle {
+    top: 46%;
+    left: 50%;
+    animation-name: magicParticle;
+}
+@keyframes magicParticle {
+    0% {
+        opacity: var(--opacity);
+        transform: rotate(var(--rotation)) translateX(var(--radius));
+    }
+    50% {
+        opacity: 0.2;
+    }
+    100% {
+        opacity: var(--opacity);
+        transform: rotate(calc(var(--rotation) + 360deg)) translateX(var(--radius));
+    }
+}
+.particles-teleportation .ability-particle {
+    width: 2px;
+    height: calc(var(--size) * 5);
+    border-radius: 2px;
+    animation-name: teleportParticle;
+}
+@keyframes teleportParticle {
+    0% {
+        opacity: 0;
+        transform: translateY(120px) scaleY(0.3);
+    }
+    20%,
+    80% {
+        opacity: var(--opacity);
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(-250px) scaleY(1.5);
+    }
+}
+.particles-wings .ability-particle {
+    width: calc(var(--size) * 1.5);
+    height: calc(var(--size) * 3);
+    border-radius: 80% 0 80% 0;
+    animation-name: wingsParticle;
+}
+@keyframes wingsParticle {
+    0% {
+        opacity: 0;
+        transform: translate(0, -100px) rotate(var(--rotation));
+    }
+    30% {
+        opacity: var(--opacity);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(var(--drift), 180px) rotate(calc(var(--rotation) + 180deg));
+    }
+}
+@media (max-width: 768px) {
+    .ability-particle:nth-child(n + 16) {
+        display: none;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .ability-particles {
+        display: none;
+    }
+}

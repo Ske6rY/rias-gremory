@@ -1,0 +1,75 @@
+.magic-circle {
+    width: clamp(180px, 30vw, 320px);
+    aspect-ratio: 1;
+    overflow: visible;
+
+    stroke: var(--accent);
+    stroke-width: 0.8;
+
+    filter: drop-shadow(0 0 8px rgba(255, 36, 76, 0.5));
+}
+
+.magic-outer,
+.magic-inner,
+.magic-core {
+    transform-origin: 100px 100px;
+}
+
+.magic-outer {
+    animation: magicRotate 20s linear infinite;
+}
+
+.magic-inner {
+    animation: magicRotate 14s linear infinite reverse;
+}
+
+.magic-core {
+    animation: magicPulse 2s ease-in-out infinite alternate;
+}
+
+.magic-symbol {
+    fill: var(--accent);
+    stroke: none;
+    font-size: 7px;
+}
+
+.magic-letter {
+    fill: var(--text);
+    stroke: none;
+    font-family: var(--font-title);
+    font-size: 24px;
+}
+
+.magic-diamond {
+    fill: rgba(166, 9, 40, 0.2);
+}
+
+@keyframes magicRotate {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes magicPulse {
+    from {
+        transform: scale(1);
+        opacity: 1;
+    }
+
+    to {
+        transform: scale(0.85);
+        opacity: 0.5;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .magic-outer,
+    .magic-inner,
+    .magic-core {
+        animation: none;
+    }
+}
